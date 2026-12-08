@@ -1,1 +1,243 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>ravpizem</title></head><body>placeholder</body></html></body></title></head></html>
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הרב יוסף אברהם פיזם | שיעורי תורה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;600;900&family=Heebo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1c2b3a;
+    --deep: #14324e;
+    --gold: #b98a2f;
+    --cream: #faf6ef;
+    --paper: #ffffff;
+    --line: #e6ddcb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+  h1, h2, h3, .serif { font-family: 'Frank Ruhl Libre', serif; }
+
+  .topbar {
+    background: var(--deep);
+    color: #fff;
+    padding: 14px 5vw;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+  .topbar .brand { font-family: 'Frank Ruhl Libre', serif; font-size: 1.25rem; font-weight: 900; }
+  .topbar nav a {
+    color: #dfe9f2; text-decoration: none; margin-inline-start: 18px; font-size: 0.95rem;
+  }
+  .topbar nav a:hover { color: var(--gold); }
+
+  .hero {
+    background: linear-gradient(180deg, var(--deep) 0%, #1d4368 100%);
+    color: #fff;
+    text-align: center;
+    padding: 70px 5vw 60px;
+  }
+  .hero .kicker { color: var(--gold); letter-spacing: 2px; font-weight: 600; font-size: 0.95rem; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; margin: 10px 0 6px; }
+  .hero .roles { font-size: 1.05rem; color: #d7e3ee; max-width: 720px; margin: 0 auto; }
+  .hero .cta {
+    display: inline-block; margin-top: 28px; background: var(--gold); color: #12263c;
+    font-weight: 700; padding: 12px 30px; border-radius: 30px; text-decoration: none;
+  }
+
+  section { padding: 56px 5vw; max-width: 1100px; margin: 0 auto; }
+  .section-title {
+    font-size: 1.8rem; font-weight: 900; color: var(--deep);
+    border-bottom: 3px solid var(--gold); display: inline-block; padding-bottom: 6px; margin-bottom: 8px;
+  }
+  .section-sub { color: #5a6b7a; margin-bottom: 28px; }
+
+  .featured {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+    padding: 28px; display: flex; gap: 24px; flex-wrap: wrap; align-items: center;
+    box-shadow: 0 2px 10px rgba(20,50,78,.06);
+  }
+  .featured .thumb {
+    width: 220px; height: 140px; border-radius: 10px; flex-shrink: 0;
+    background: linear-gradient(135deg, #1d4368, #3a6ea5);
+    display: flex; align-items: center; justify-content: center; color: #fff; font-size: 2.6rem;
+    text-decoration: none;
+  }
+  .featured h3 { font-size: 1.35rem; color: var(--deep); margin-bottom: 6px; }
+  .featured .meta { color: var(--gold); font-weight: 600; font-size: 0.9rem; margin-bottom: 8px; }
+  .featured p { color: #45596b; font-size: 0.98rem; }
+  a.watch { color: var(--deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--gold); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 20px;
+    transition: box-shadow .15s ease;
+  }
+  .card:hover { box-shadow: 0 4px 14px rgba(20,50,78,.10); }
+  .card .parsha { color: var(--gold); font-size: 0.85rem; font-weight: 700; }
+  .card h4 { font-family: 'Frank Ruhl Libre', serif; font-size: 1.15rem; color: var(--deep); margin: 4px 0 8px; }
+  .card .type { font-size: 0.85rem; color: #6a7c8c; }
+
+  .audio-box {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 26px;
+  }
+  .audio-row {
+    display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line);
+  }
+  .audio-row:last-child { border-bottom: none; }
+  .audio-ic {
+    width: 46px; height: 46px; border-radius: 50%; background: var(--deep); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+    text-decoration: none;
+  }
+  .audio-row .t { font-weight: 600; color: var(--deep); }
+  .audio-row .d { font-size: 0.88rem; color: #6a7c8c; }
+  .hotline {
+    margin-top: 20px; background: var(--cream); border: 1px dashed var(--gold); border-radius: 10px;
+    padding: 14px 18px; font-size: 0.95rem; color: #4d3f1e;
+  }
+
+  .about { display: flex; gap: 30px; flex-wrap: wrap; align-items: flex-start; }
+  .about .portrait {
+    width: 180px; height: 220px; border-radius: 12px; flex-shrink: 0;
+    background: linear-gradient(160deg, #d9c9a3, #b98a2f);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff;
+    font-size: 3rem; text-align: center;
+  }
+  .about .portrait small { font-size: 0.75rem; margin-top: 8px; padding: 0 10px; }
+  .about .text { flex: 1; min-width: 260px; }
+  .about .text p { margin-bottom: 12px; color: #3d4f5f; }
+
+  .books { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+  .book {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px;
+    text-align: center;
+  }
+  .book .spine {
+    height: 110px; border-radius: 6px; margin-bottom: 12px;
+    background: linear-gradient(150deg, #14324e, #2a5a86);
+    display: flex; align-items: center; justify-content: center; color: var(--gold);
+    font-family: 'Frank Ruhl Libre', serif; font-weight: 700; padding: 8px;
+  }
+  .book .bt { font-weight: 600; color: var(--deep); font-size: 0.95rem; }
+  .note { color: #8a7c5c; font-size: 0.9rem; margin-top: 14px; font-style: italic; }
+
+  footer {
+    background: var(--deep); color: #c7d6e3; text-align: center; padding: 40px 5vw; margin-top: 20px;
+  }
+  footer .contact { margin-top: 12px; font-size: 0.95rem; }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .topbar nav a { margin-inline-start: 12px; font-size: 0.88rem; }
+    .featured .thumb { width: 100%; height: 150px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">הרב יוסף אברהם פיזם</div>
+  <nav>
+    <a href="#video">שיעורי וידאו</a>
+    <a href="#audio">שיעורי אודיו</a>
+    <a href="#about">אודות</a>
+    <a href="#books">ספרים</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="kicker">תורת חס״ד · אור התורה</div>
+  <h1>הרב יוסף אברהם פיזם</h1>
+  <div class="roles">רב קהילת חב״ד קרית שמואל–חיפה · ראש ישיבת תות״ל הקריות · מרבני מכון הלכה חב״ד</div>
+  <a class="cta" href="#video">לשיעור השבוע</a>
+</div>
+
+<section id="video">
+  <h2 class="section-title">שיעורי וידאו</h2>
+  <div class="section-sub">סדרת ״מתורת הצמח צדק״ — שיעור שבועי לקראת שבת קודש</div>
+
+  <div class="featured">
+    <a class="thumb" href="https://chabad.info/beis-medrash/1393458/" target="_blank" rel="noopener">▶</a>
+    <div style="flex:1; min-width: 240px;">
+      <div class="meta">שיעור השבוע · פרשת וישב – שבת חנוכה</div>
+      <h3>ימי חנוכה — שמונה הם, על פי הסוד</h3>
+      <p>מתורת הצמח צדק, בסדרת ״אור התורה״.</p>
+      <p style="margin-top:8px;">
+        <a class="watch" href="https://chabad.info/beis-medrash/1393458/" target="_blank" rel="noopener">צפו בשיעור בחב״ד אינפו ←</a>
+      </p>
+    </div>
+  </div>
+
+  <h3 class="serif" style="margin: 36px 0 16px; color: var(--deep); font-size: 1.3rem;">שיעורים אחרונים</h3>
+  <div class="grid">
+    <div class="card"><div class="parsha">פרשת משפטים</div><h4>מדוע עבד עברי בשביעית — יוצא לחופשי?</h4><div class="type">וידאו · מתורת הצמח צדק</div></div>
+    <div class="card"><div class="parsha">פרשת יתרו</div><h4>משה ויתרו — זה לעומת זה</h4><div class="type">וידאו · מתורת הצמח צדק</div></div>
+    <div class="card"><div class="parsha">פרשת בשלח</div><h4>כוחה של תורה</h4><div class="type">וידאו · מתורת הצמח צדק</div></div>
+    <div class="card"><div class="parsha">פרשת שמות</div><h4>רמזי הסנה — הזכות העצומה לעבוד את השם</h4><div class="type">וידאו · מתורת הצמח צדק</div></div>
+    <div class="card"><div class="parsha">פרשת ויקהל</div><h4>ביטול שמביא לאחדות</h4><div class="type">וידאו · מתורת הצמח צדק</div></div>
+    <div class="card"><div class="parsha">פרשת וישלח</div><h4>יעקב חותר לתיקונו של עשו</h4><div class="type">וידאו · מתורת הצמח צדק</div></div>
+  </div>
+  <p style="margin-top: 18px;"><a class="watch" href="https://chabad.info/tag/%D7%94%D7%A8%D7%91-%D7%99%D7%95%D7%A1%D7%A3-%D7%90%D7%91%D7%A8%D7%94%D7%9D-%D7%A4%D7%99%D7%96%D7%9D/" target="_blank" rel="noopener">לכל השיעורים באתר חב״ד אינפו ←</a></p>
+</section>
+
+<section id="audio">
+  <h2 class="section-title">שיעורי אודיו וצפייה מסוננת</h2>
+  <div class="section-sub">שיעור יומי קצר בליקוטי תורה — ״א חסידישע פרשה״, כ-10 דקות ביום</div>
+  <div class="audio-box">
+    <div class="audio-row">
+      <a class="audio-ic" href="https://sinun770.org/author/UCvEJKX7Px1mzmgjb9DN_Wsw/" target="_blank" rel="noopener">▶</a>
+      <div>
+        <div class="t">ארכיון השיעורים בסינון 770</div>
+        <div class="d">כל השיעורים שאושרו לצפייה במערכת הסינון של חב״ד — <a class="watch" href="https://sinun770.org/author/UCvEJKX7Px1mzmgjb9DN_Wsw/" target="_blank" rel="noopener">לחצו כאן</a></div>
+      </div>
+    </div>
+    <div class="audio-row">
+      <a class="audio-ic" href="https://chabad.info/tag/%D7%94%D7%A8%D7%91-%D7%99%D7%95%D7%A1%D7%A3-%D7%90%D7%91%D7%A8%D7%94%D7%9D-%D7%A4%D7%99%D7%96%D7%9D/" target="_blank" rel="noopener">▶</a>
+      <div>
+        <div class="t">ארכיון השיעורים בחב״ד אינפו</div>
+        <div class="d">שיעורי הוידאו השבועיים בסדרת ״מתורת הצמח צדק״</div>
+      </div>
+    </div>
+    <div class="hotline">
+      להאזנה טלפונית לשיעור היומי בליקוטי תורה — קו השיעורים של ארגון ״אחרית הימים״:
+      חייגו <b>077-7711177</b>, הקישו 2 ואחר כך 3.
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">אודות הרב</h2>
+  <div class="section-sub"></div>
+  <div class="about">
+    <div class="portrait">✡<small>תמונת הרב תתווסף בהמשך</small></div>
+    <div class="text">
+      <p>הרב יוסף אברהם פיזם הוא רב קהילת חב״ד בקרית שמואל–חיפה, ראש ישיבת תומכי תמימים ליובאוויטש הקריות, מרבני מכון הלכה חב״ד ומנהל-על של תלמוד תורה חב״ד ״צבאות מנחם״ חיפה והקריות.</p>
+      <p>הרב מסרב שיעורי תורה בחסידות, בהלכה ובעניני גאולה ומשיח, הידועים בבהירותם ובלשונם הצחה, ועוסק בעריכת ספרים וחוברות בסוגיות הש״ס, הלכה וחסידות.</p>
+      <p>שיעוריו השבועיים בסדרת ״מתורת הצמח צדק״ מתפרסמים מדי שבוע באתר חב״ד אינפו ובסינון 770.</p>
+    </div>
+  </div>
+</section>
+
+<section id="books">
+  <h2 class="section-title">ספרים וחוברות</h2>
+  <div class="section-sub">מחיבוריו ועריכתו של הרב</div>
+  <div class="books">
+    <div class="book"><div class="spine">מול סערות וגלים</div><div class="bt">מול סערות וגלים — תולדות הרב ששונקין נ״ע</div></div>
+  </div>
+  <div class="note">רשימת הספרים המלאה תתווסף בהמשך.</div>
+</section>
+
+<footer>
+  <div>קהילת חב״ד קרית שמואל–חיפה</div>
+  <div class="contact">פרטי יצירת קשר יתווספו בהמשך.</div>
+  <div style="margin-top: 14px; font-size: 0.85rem; color:#8fa5b8;">השיעורים מתפרסמים בשיתוף <a href="https://chabad.info/tag/%D7%94%D7%A8%D7%91-%D7%99%D7%95%D7%A1%D7%A3-%D7%90%D7%91%D7%A8%D7%94%D7%9D-%D7%A4%D7%99%D7%96%D7%9D/" target="_blank" rel="noopener">חב״ד אינפו</a> ו-<a href="https://sinun770.org/author/UCvEJKX7Px1mzmgjb9DN_Wsw/" target="_blank" rel="noopener">סינון 770</a></div>
+</footer>
+
+</body>
+</html>
