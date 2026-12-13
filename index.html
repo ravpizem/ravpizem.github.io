@@ -80,7 +80,7 @@
     padding: 0 max(22px, 5vw);
   }
   .navbar .brand { font-size: 15px; font-weight: 600; color: var(--text); white-space: nowrap; }
-  .navbar nav { display: flex; align-items: center; gap: 28px; }
+  .navbar nav { display: flex; align-items: center; gap: clamp(8px, calc(9vw - 61px), 28px); }
   .navbar nav a { font-size: 12.5px; color: var(--text); opacity: 0.85; }
   .navbar nav a:hover { opacity: 1; text-decoration: none; }
   .hamburger {
@@ -299,6 +299,7 @@
   @media (max-width: 768px) {
     .navbar nav { display: none; }
     .hamburger { display: block; }
+    #bookSeg { flex-wrap: wrap; }
     section { padding: 56px 20px; }
     .tv-card .tv-img { min-height: 180px; }
   }
@@ -316,6 +317,7 @@
     <a href="#about">אודות</a>
     <a href="#books">ספרים</a>
     <a href="#letters">מכתבים</a>
+    <a href="#shoneh-halakhot">שונה הלכות</a>
     <a href="#contact">צור קשר</a>
   </nav>
   <button class="hamburger" id="hamburger" aria-label="תפריט">
@@ -330,6 +332,7 @@
   <a href="#about">אודות</a>
   <a href="#books">ספרים</a>
   <a href="#letters">מכתבים</a>
+  <a href="#shoneh-halakhot">שונה הלכות</a>
   <a href="#contact">צור קשר</a>
 </div>
 
@@ -2046,6 +2049,12 @@
     <div class="contact-card">
       <h3><a href="fallen-torah-scroll.html">מכתב על ספר תורה שנפל</a></h3>
     </div>
+  </div>
+</section>
+
+<section id="shoneh-halakhot" class="alt" aria-labelledby="shoneh-halakhot-heading">
+  <div class="wrap">
+    <h2 class="section-title" id="shoneh-halakhot-heading">שונה הלכות - הלכה בפשטות...</h2>
   </div>
 </section>
 
