@@ -101,6 +101,26 @@
   .mobile-menu a { display: block; padding: 10px 0; font-size: 15px; color: var(--text); border-bottom: 1px solid #eee; }
   .mobile-menu a:last-child { border-bottom: none; }
 
+  #site-search { padding: 65px 20px 18px; background: var(--gray); scroll-margin-top: 0; }
+  #site-search .wrap { max-width: 680px; }
+  #site-search-label { display: block; font-size: 1.2rem; font-weight: 700; margin-bottom: 6px; }
+  .site-search-field { display: flex; gap: 8px; }
+  #site-query { min-width: 0; width: 100%; padding: 8px 13px; min-height: 44px; border: 1px solid #96969b; border-radius: 12px; background: #fff; color: var(--text); font: inherit; }
+  .site-search-field button { flex-shrink: 0; padding: 8px 19px; }
+  #site-search :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  #site-search-hint, #site-search-status { font-size: .9rem; color: #55555b; margin-top: 6px; }
+  #site-search-status:empty, #site-search-results:empty { display: none; }
+  .site-search-text { border: 0; background: none; color: var(--link); text-decoration: underline; text-underline-offset: 3px; font: inherit; cursor: pointer; }
+  #site-search-example { min-height: 32px; padding-inline: 4px; }
+  #site-search-more { min-height: 44px; margin-top: 8px; }
+  #site-search-results { list-style: none; background: #fff; border: 1px solid var(--hairline); border-radius: 12px; margin-top: 6px; }
+  #site-search-results li + li { border-top: 1px solid #e5e5e8; }
+  #site-search-results a { display: block; padding: 8px 12px; font-weight: 600; }
+  #site-search-results a:hover { background: var(--gray); }
+  #site-search-results small { display: block; color: #55555b; font-size: .83rem; font-weight: 400; }
+  .site-search-target { scroll-margin-top: 60px; }
+  .site-search-target:target:not(section) { outline: 2px solid var(--link); outline-offset: 4px; }
+
   /* ===== Hero ===== */
   .hero {
     position: relative;
@@ -344,6 +364,22 @@
   <a href="#or-shalom-bayit">אור שלום בית</a>
   <a href="#contact">צור קשר</a>
 </div>
+
+<section id="site-search" role="search" aria-labelledby="site-search-label" hidden>
+  <div class="wrap">
+    <form id="site-search-form" action="#site-search">
+      <label id="site-search-label" for="site-query">חיפוש באתר</label>
+      <div class="site-search-field">
+        <input type="search" id="site-query" name="q" placeholder="חפשו שיעור, ספר או נושא" autocomplete="off" maxlength="120" aria-describedby="site-search-hint">
+        <button type="submit" class="btn-blue">חיפוש</button>
+      </div>
+    </form>
+    <p id="site-search-hint">למשל: <button id="site-search-example" class="site-search-text" type="button">שלום בית</button></p>
+    <p id="site-search-status" role="status" aria-atomic="true"></p>
+    <ul id="site-search-results" aria-label="תוצאות חיפוש"></ul>
+    <button id="site-search-more" class="site-search-text" type="button" hidden>הצגת תוצאות נוספות</button>
+  </div>
+</section>
 
 <div class="hero">
   <div class="inner">
@@ -2407,6 +2443,158 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
   renderBooks();
+
+  // Site search uses the page's existing catalog, headings and descriptions.
+  (() => {
+    const form = document.getElementById('site-search-form');
+    const field = document.getElementById('site-query');
+    const results = document.getElementById('site-search-results');
+    const status = document.getElementById('site-search-status');
+    const more = document.getElementById('site-search-more');
+    const books = new Map();
+    const items = [];
+    const targets = new Map();
+    const text = (el, selector) => el.querySelector(selector)?.textContent.trim() || '';
+    const clean = s => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
+      .replace(/[״׳"'‘’“”]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    const key = s => {
+      let n = 2166136261;
+      for (const c of s) n = Math.imul(n ^ c.codePointAt(0), 16777619);
+      return (n >>> 0).toString(36);
+    };
+    const makeTarget = (el, id) => {
+      if (!el.id) {
+        let unique = id;
+        for (let i = 2; document.getElementById(unique); i++) unique = `${id}-${i}`;
+        el.id = unique;
+      }
+      el.classList.add('site-search-target');
+      targets.set(el.id, el);
+      return '#' + el.id;
+    };
+    const add = (title, section, topic, href) => {
+      if (!title || !href) return;
+      const normalized = clean(title);
+      items.push({title, section, href, normalized, context: clean(section), body: clean(`${title} ${topic} ${section}`)});
+    };
+    const label = s => text(s, 'h2');
+    const each = (s, selector, fn) => s.querySelectorAll(selector).forEach(fn);
+    const audioKey = el => el?.getAttribute('src')?.split('/').pop().replace(/\.[^.]+$/, '');
+    document.querySelectorAll('section[id]:not(#site-search)').forEach(s => {
+      const name = label(s);
+      add(name, 'מדור באתר', text(s, '.section-sub'), makeTarget(s, s.id));
+      each(s, '.lesson-card', el => {
+        const title = text(el, '.lt');
+        const id = audioKey(el.querySelector('audio')) || key(title);
+        add(title, name, text(el, '.ld'), makeTarget(el, `lesson-${id}`));
+      });
+      each(s, '.player-label', el => {
+        const title = text(el, 'strong');
+        const audio = el.nextElementSibling;
+        if (!title || audio?.tagName !== 'AUDIO') return;
+        const topic = text(el.closest('.featured') || s, 'h3');
+        add(title, `${name} · ${topic}`, topic, makeTarget(el, `lesson-${audioKey(audio) || key(title)}`));
+      });
+      each(s, '.featured, .tv-card, #video .card, #letters .contact-card, #about .contact-card, #contact .contact-card, .audio-row, #pnimiut', el => {
+        const title = text(el, 'h3, h4, .t, strong');
+        if (!title || el.matches('.featured') && el.querySelector('.player-label strong')) return;
+        const direct = el.matches('#letters .contact-card') ? el.querySelector('h3 a')?.getAttribute('href') : null;
+        add(title, name, el.textContent, direct || makeTarget(el, `${s.id}-${key(title)}`));
+      });
+    });
+    BOOKS.forEach((b, i) => {
+      const id = 'book-' + key(b.t);
+      books.set(id, i);
+      add(b.t, CAT_LABEL[b.c], b.d, '#' + id);
+    });
+
+    const openTarget = (hash, scroll) => {
+      const id = hash.slice(1);
+      if (books.has(id)) {
+        const i = books.get(id);
+        if (!overlay.classList.contains('open')) {
+          openModal(BOOKS[i], COVER_COLORS[i % COVER_COLORS.length]);
+          document.getElementById('mClose').focus();
+        }
+        return;
+      }
+      const target = targets.get(id);
+      if (!target) return;
+      if (target.parentElement?.id === 'videoGrid' && target.style.display === 'none') {
+        document.querySelector('#parshaChips [data-parsha="all"]').click();
+      }
+      if (scroll) target.scrollIntoView({behavior: 'instant', block: 'start'});
+    };
+    window.addEventListener('hashchange', () => openTarget(location.hash, true));
+    if (location.hash) openTarget(location.hash, false);
+    // On a fresh deep link the index adds the target before normal page scrolling.
+    if (location.hash && targets.has(location.hash.slice(1))) {
+      requestAnimationFrame(() => openTarget(location.hash, true));
+    }
+
+    const number = new Intl.NumberFormat('he-IL');
+    let matches = [], shown = 0, timer;
+    function appendResults() {
+      const batch = document.createDocumentFragment();
+      const start = shown;
+      for (const item of matches.slice(shown, shown + 8)) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        const small = document.createElement('small');
+        a.href = item.href;
+        a.textContent = item.title;
+        small.textContent = item.section;
+        a.append(small);
+        li.append(a);
+        batch.append(li);
+        shown++;
+      }
+      const first = batch.querySelector('a');
+      results.append(batch);
+      more.hidden = shown >= matches.length;
+      if (start && first) first.focus({preventScroll: true});
+    }
+    function search() {
+      clearTimeout(timer);
+      const phrase = clean(field.value);
+      results.replaceChildren();
+      matches = [];
+      shown = 0;
+      more.hidden = true;
+      if (!phrase) { status.textContent = ''; return; }
+      const words = phrase.split(' ');
+      const rank = item => {
+        if (!words.every(w => item.body.includes(w))) return 0;
+        if (item.normalized === phrase) return 7;
+        if (item.normalized.startsWith(phrase)) return 6;
+        if (item.normalized.includes(phrase)) return 5;
+        if (item.context.includes(phrase)) return 4;
+        if (words.every(w => item.normalized.includes(w))) return 3;
+        if (item.body.includes(phrase)) return 2;
+        return 1;
+      };
+      matches = items.map(item => [item, rank(item)]).filter(([, score]) => score)
+        .sort((a, b) => b[1] - a[1]).map(([item]) => item);
+      status.textContent = !matches.length ? 'לא נמצאו תוצאות. נסו מילה אחרת או חיפוש קצר יותר.'
+        : matches.length === 1 ? 'נמצאה תוצאה אחת' : `נמצאו ${number.format(matches.length)} תוצאות`;
+      appendResults();
+    }
+    field.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 110); });
+    form.addEventListener('submit', e => { e.preventDefault(); search(); });
+    more.addEventListener('click', appendResults);
+    results.addEventListener('click', e => {
+      const link = e.target.closest('a');
+      const href = link?.getAttribute('href');
+      if (href?.startsWith('#') && location.hash === href && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+        e.preventDefault();
+        openTarget(href, true);
+      }
+    });
+    document.getElementById('site-search-example').addEventListener('click', () => { field.value = 'שלום בית'; search(); });
+    document.getElementById('site-search').hidden = false;
+    const query = new URLSearchParams(location.search).get('q');
+    if (query) { field.value = query.slice(0, 120); search(); }
+  })();
 </script>
 
 <script data-goatcounter="https://ravpizem.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
