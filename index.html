@@ -245,6 +245,13 @@
   }
   .book-item:hover .book-cover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.22); }
   .book-item .bt { font-size: 0.85rem; color: var(--text2); }
+  .pnimiut-card { display: flex; align-items: center; gap: 16px; max-width: 445px; padding: 16px; margin: 0 0 24px; background: #fff; border-radius: 14px; color: var(--text); text-align: start; scroll-margin-top: 64px; }
+  .pnimiut-card:hover { text-decoration: none; }
+  .pnimiut-card:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+  .pnimiut-card .book-cover { flex: 0 0 70px; width: 70px; margin: 0; padding: 13px; background: linear-gradient(145deg, #433c70, #29244c); }
+  .pnimiut-card .book-cover svg { width: 100%; height: auto; }
+  .pnimiut-card strong, .pnimiut-card .pnimiut-cta { display: block; }
+  .pnimiut-cta { color: var(--link); font-size: .88rem; margin-top: 5px; text-decoration: underline; text-underline-offset: 3px; }
   .books-empty { color: var(--text2); padding: 30px 0; display: none; }
   .note { color: var(--text2); font-size: 0.9rem; margin-top: 26px; }
 
@@ -2021,6 +2028,10 @@
   <div class="wrap">
     <h2 class="section-title">ספרים וחוברות</h2>
     <div class="section-sub">מחיבוריו ועריכתו של הרב</div>
+    <a id="pnimiut" class="book-item pnimiut-card" href="https://www.merkazato.co.il/%d7%90%d7%a8%d7%9b%d7%99%d7%95%d7%9f/">
+      <span class="book-cover" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M24 12c-4-4-10-5-18-3v26c8-2 14-1 18 3 4-4 10-5 18-3V9c-8-2-14-1-18 3v26"/><path d="M11 16c3-.5 6-.2 8 1m-8 5c3-.5 6-.2 8 1m10-6c2-1.2 5-1.5 8-1m-8 7c2-1.2 5-1.5 8-1"/></svg></span>
+      <span><strong>גיליונות פנימיות</strong><span class="bt">מרכז את״ה</span><span class="pnimiut-cta">לחצו לפתיחת הארכיון באתר ״אור תורת החסידות״</span></span>
+    </a>
     <div class="seg" id="bookSeg">
       <button class="active" data-cat="all">הכל (22)</button>
       <button data-cat="book">ספרים וחוברות (14)</button>
