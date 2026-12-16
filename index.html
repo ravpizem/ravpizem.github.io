@@ -296,6 +296,7 @@
   .modal .m-body { padding: 22px 26px 26px; }
   .modal .m-cat { color: var(--blue); font-size: 13px; font-weight: 600; margin-bottom: 4px; }
   .modal .m-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+  .modal .m-read { display: inline-block; margin: 14px 0 0 12px; color: var(--accent, #1a4a8a); font-weight: 600; text-decoration: underline; }
   .modal .m-desc { color: var(--text2); font-size: 0.95rem; }
   .modal .m-close {
     margin-top: 20px; width: 100%; background: var(--gray); color: var(--text);
@@ -2341,6 +2342,7 @@
       <div class="m-cat" id="mCat"></div>
       <div class="m-title" id="mTitle"></div>
       <div class="m-desc" id="mDesc"></div>
+      <a class="m-read" id="mRead" href="#" target="_blank" rel="noopener" hidden>קריאה והורדה (PDF)</a>
       <button class="m-close" id="mClose">סגירה</button>
     </div>
   </div>
@@ -2371,7 +2373,7 @@
     { t: 'ליקוטי אור', d: 'פרפראות וגימטריאות על תורה אור וליקוטי תורה, חמישה חומשי תורה ומגילת אסתר', c: 'book' },
     { t: 'בקיצער', d: 'ספר כיס · נקודות חסידיות, מעין מדריך לתמים החסידי', c: 'book' },
     { t: 'תפארת יגאל', d: 'סיפור חיים חסידי, מתורתו ופתגמיו של אביו הרב יגאל פיזם', c: 'book' },
-    { t: 'הרב יגאל פיזם', d: 'תולדות חייו ופעלו של אביו, רב קהילת חב״ד קרית שמואל וראש ישיבות חב״ד בקריות · 600 עמ׳', c: 'book' },
+    { t: 'הרב יגאל פיזם', d: 'תולדות חייו ופעלו של אביו, רב קהילת חב״ד קרית שמואל וראש ישיבות חב״ד בקריות · 600 עמ׳', c: 'book', f: 'rav-yigal-pizem-book.pdf' },
     { t: 'מול סערות וגלים', d: 'תולדות הגה״ח הרב נחום שמריה ששונקין נ״ע, לבני הנעורים · 440 עמ׳', c: 'book' },
     { t: 'דמות של חסיד', d: 'סיפורים מאירי דרך · 221 עמ׳', c: 'book' },
     { t: 'בדרך לחסידות', d: 'סיפורי אישים על התקרבותם לחב״ד · 200 עמ׳', c: 'book' },
@@ -2431,6 +2433,9 @@
     document.getElementById('mCat').textContent = CAT_LABEL[b.c];
     document.getElementById('mTitle').textContent = b.t;
     document.getElementById('mDesc').textContent = b.d;
+    const rd = document.getElementById('mRead');
+    rd.hidden = !b.f;
+    if (b.f) rd.href = b.f;
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
