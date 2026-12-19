@@ -248,12 +248,13 @@
   }
   .seg button.active { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
   .book-search {
-    width: 100%; max-width: 420px; margin-bottom: 26px;
+    width: 100%; max-width: 420px; margin-bottom: 14px;
     font-family: inherit; font-size: 15px; color: var(--text);
     background: #e8e8ed; border: none; border-radius: 10px; padding: 10px 16px;
     outline: none;
   }
   .book-search:focus { box-shadow: 0 0 0 3px rgba(0,113,227,0.25); background: #fff; }
+  .books-reading-hint { margin: 0 0 16px; color: var(--text); font-size: 1rem; line-height: 1.55; }
   .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 22px; }
   .book-item { cursor: pointer; text-align: center; }
   .book-cover {
@@ -2089,6 +2090,7 @@
       <button data-cat="booklet">חוברות לימוד לבתי ספר (8)</button>
     </div>
     <div><input type="search" class="book-search" id="bookSearch" placeholder="חיפוש ספר או חוברת…" aria-label="חיפוש ספר"></div>
+    <p class="books-reading-hint">לחצו על משבצת של ספר או חוברת. אם מופיע קישור לקריאה, לחצו עליו כדי לקרוא.</p>
     <div class="books-grid" id="booksGrid"></div>
     <div class="books-empty" id="booksEmpty">לא נמצאו תוצאות.</div>
     <div class="note">הרב משמש גם כעורך הראשי של גליון <a href="https://www.merkazato.co.il/%d7%90%d7%a8%d7%9b%d7%99%d7%95%d7%9f/" aria-label="פנימיות: ארכיון הגיליונות באתר המו״ל">״פנימיות״</a> (מרכז את״ה) ועורך המדור השבועי ״פתגמים חסידיים״ בשבועון ״בית משיח״.</div>
