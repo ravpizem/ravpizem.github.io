@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>הרב יוסף אברהם פיזם - שיעורי תורה</title>
-<meta name="description" content="שיעורי תורה של הרב יוסף אברהם פיזם — תניא, תורה אור וליקוטי תורה, קונטרס ומעין להרבי הרש״ב, מאמרי הרבי הריי״צ, התוועדויות, שיעורי חנוכה ושיעורים כלליים, לצפייה ולהאזנה.">
+<meta name="description" content="שיעורי תורה של הרב יוסף אברהם פיזם — תניא, תורה אור וליקוטי תורה, קונטרס ומעין להרבי הרש״ב, מאמרי הרבי הריי״צ, התוועדויות, שיעורי שבט, שיעורי חנוכה ושיעורים כלליים, לצפייה ולהאזנה.">
 <link rel="canonical" href="https://ravpizem.github.io/">
 <meta name='google-site-verification' content='waIJOKTdyfNPdBd2dzvUoP1ri9SS9FhYbtd6UE-8gBY'>
 <meta property="og:type" content="website">
@@ -158,7 +158,7 @@
   .section-title { font-size: clamp(1.6rem, 3.4vw, 2.2rem); font-weight: 700; color: var(--text); margin-bottom: 8px; }
   .section-sub { color: var(--text2); font-size: 16px; margin-bottom: 36px; }
 
-  /* ===== Featured (new lesson) ===== */
+  /* ===== Featured lessons ===== */
   .featured {
     background: var(--white); border-radius: 18px; padding: 30px;
     box-shadow: 0 4px 24px rgba(0,0,0,0.06);
@@ -170,6 +170,16 @@
   .featured p { color: var(--text2); font-size: 0.98rem; }
   .featured .player-label { font-weight: 600; font-size: 14px; margin: 14px 0 6px; }
   .featured audio { width: 100%; }
+  .shevat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .shevat-grid .featured { margin: 0; min-width: 0; display: flex; flex-direction: column; }
+  .shevat-grid .featured p { margin-bottom: 14px; }
+  .shevat-grid .featured audio, .shevat-grid .featured .shevat-watch { margin-top: auto; }
+  .shevat-watch { align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; }
+  .shevat-archive { margin-top: 24px; }
+  @media (max-width: 768px) {
+    .shevat-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .shevat-grid .featured { padding: 20px; }
+  }
 
   /* ===== Video ===== */
   .tv-card {
@@ -339,7 +349,7 @@
 <header class="navbar">
   <div class="brand">הרב יוסף אברהם פיזם</div>
   <nav>
-    <a href="#new">שיעור חדש</a>
+    <a href="#new">שיעורי שבט</a>
     <a href="#chanukah">שיעורי חנוכה</a>
     <a href="#video">שיעורי וידאו</a>
     <a href="#audio">שיעורי אודיו</a>
@@ -355,7 +365,7 @@
   </button>
 </header>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#new">שיעור חדש</a>
+  <a href="#new">שיעורי שבט</a>
   <a href="#chanukah">שיעורי חנוכה</a>
   <a href="#video">שיעורי וידאו</a>
   <a href="#audio">שיעורי אודיו</a>
@@ -389,7 +399,7 @@
     <h1>הרב יוסף אברהם פיזם</h1>
     <div class="roles">רב קהילת חב״ד קרית שמואל–חיפה · ראש ישיבת תות״ל הקריות · מנהל-על תלמוד תורה חב״ד ״צבאות מנחם״ · מרבני מכון הלכה חב״ד</div>
     <div class="ctas">
-      <a class="btn-blue" href="#new">לשיעור החדש</a>
+      <a class="btn-blue" href="#new">לשיעורי שבט</a>
       <a class="link-arrow" href="#books">ספרים וחוברות &gt;</a>
     </div>
     <div class="dedication">לע״נ אבי מורי, הרה״ג הרה״ח הרב יגאל ב״ר שמעון יהודה ע״ה פיזם<br>רב קהילת חב״ד קרית שמואל וראש ישיבות חב״ד בקריות</div>
@@ -398,8 +408,42 @@
 
 <section id="new">
   <div class="wrap">
-    <h2 class="section-title">שיעור חדש</h2>
-    <div class="section-sub">מתפרסם כעת לראשונה באתר</div>
+    <h2 class="section-title">שיעורי שבט</h2>
+    <div class="section-sub">שיעורים נבחרים לי׳ שבט, י״א שבט, ט״ו בשבט וכ״ב שבט</div>
+    <div class="shevat-grid">
+      <article class="featured" id="shevat-10" aria-labelledby="shevat-10-title">
+        <div class="meta">י׳ שבט</div>
+        <h3 id="shevat-10-title">התוועדות י׳ שבט</h3>
+        <p>הילולת הרבי הריי״צ וקבלת הנשיאות של הרבי · כ-53 דקות</p>
+        <audio controls preload="none" aria-label="התוועדות י׳ שבט" src="https://raw.githubusercontent.com/ravpizem/audio/main/farbreng-yud-shevat.mp3"></audio>
+      </article>
+      <article class="featured" id="shevat-11" aria-labelledby="shevat-11-title">
+        <div class="meta">י״א שבט</div>
+        <h3 id="shevat-11-title">מהו הגילוי האדיר של שבעים שנה ממאמר ״באתי לגני״?</h3>
+        <p>שיעור הכנה לי׳–י״א שבט על מאמר קבלת הנשיאות של הרבי</p>
+        <a class="link-arrow shevat-watch" href="https://chabad.info/video/beis-medrash-video/classes/648153/" target="_blank" rel="noopener">לצפייה באתר חב״ד אינפו</a>
+      </article>
+      <article class="featured" id="shevat-15" aria-labelledby="shevat-15-title">
+        <div class="meta">ט״ו בשבט</div>
+        <h3 id="shevat-15-title">כיבוש וחזקה בקניין ארץ ישראל</h3>
+        <p>שיעור לקראת ט״ו בשבט: כיבוש הארץ, ומה הקנה לישראל את הארץ · כ-36 דקות</p>
+        <audio controls preload="none" aria-label="כיבוש וחזקה בקניין ארץ ישראל" src="https://raw.githubusercontent.com/ravpizem/audio/main/klali-kibush-vechazaka-eretz-yisrael.m4a"></audio>
+      </article>
+      <article class="featured" id="shevat-22" aria-labelledby="shevat-22-title">
+        <div class="meta">כ״ב שבט</div>
+        <h3 id="shevat-22-title">הסתלקות הרבנית חיה מושקא ע״ה</h3>
+        <p>שיעור מסדרת ״חינוך הילדים לתאריכים החסידיים״ · 9:10 דקות</p>
+        <a class="link-arrow shevat-watch" href="https://machon-halacha.co.il/courses/%d7%97%d7%99%d7%a0%d7%95%d7%9a-%d7%94%d7%99%d7%9c%d7%93%d7%99%d7%9d-%d7%9c%d7%aa%d7%90%d7%a8%d7%99%d7%9b%d7%99%d7%9d-%d7%94%d7%97%d7%a1%d7%99%d7%93%d7%99%d7%99%d7%9d/lesson/%d7%9b%d7%91-%d7%a9%d7%91%d7%98-%d7%94%d7%a1%d7%aa%d7%9c%d7%a7%d7%95%d7%aa-%d7%94%d7%a8%d7%91%d7%a0%d7%99%d7%aa-%d7%97%d7%99%d7%94-%d7%9e%d7%95%d7%a9%d7%a7%d7%90-%d7%a2%d7%94/" target="_blank" rel="noopener">לצפייה באתר מכון הלכה חב״ד</a>
+      </article>
+    </div>
+    <div class="shevat-archive"><a class="link-arrow" href="#chanukah">לכל שיעורי חנוכה</a></div>
+  </div>
+</section>
+
+<section id="chanukah" class="alt">
+  <div class="wrap">
+    <h2 class="section-title">שיעורי חנוכה</h2>
+    <div class="section-sub">שיעורים מוקלטים לחנוכה — הלכה, אגדה ולומדות</div>
     <div class="featured">
       <div class="meta">שני חלקים · חנוכה</div>
       <h3>שמונת ימי חנוכה — קושיית הבית יוסף</h3>
@@ -416,13 +460,6 @@
       <div class="player-label">כ-11 דקות</div>
       <audio controls preload="none" src="https://raw.githubusercontent.com/ravpizem/audio/main/halachot-chanukah-makom-hadlaka.m4a"></audio>
     </div>
-  </div>
-</section>
-
-<section id="chanukah" class="alt">
-  <div class="wrap">
-    <h2 class="section-title">שיעורי חנוכה</h2>
-    <div class="section-sub">שיעורים מוקלטים לחנוכה — הלכה, אגדה ולומדות</div>
     <div class="audio-box">
       <div class="lesson-card">
         <div class="lt">שבת כ״א ע״ב — ״מאי חנוכה״: נס פך השמן</div>
