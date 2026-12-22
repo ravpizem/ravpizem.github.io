@@ -180,6 +180,14 @@
     .shevat-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
     .shevat-grid .featured { padding: 20px; }
   }
+  .kinnus-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .kinnus-grid .featured { margin: 0; display: flex; flex-direction: column; min-width: 0; }
+  .kinnus-grid .featured p { margin-bottom: 14px; }
+  .kinnus-grid .featured audio { margin-top: auto; }
+  @media (max-width: 768px) {
+    .kinnus-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .kinnus-grid .featured { padding: 20px; }
+  }
 
   /* ===== Video ===== */
   .tv-card {
@@ -2374,6 +2382,20 @@
   <div class="wrap">
     <h2 class="section-title" id="kinnus-torah-nefesh-chaya-heading">שיעורי רבנים בכינוסי תורה במרכז נפש חיה - חב"ד בקריות</h2>
     <div class="section-sub">בארגון הרב יוסף אברהם פיזם</div>
+    <div class="kinnus-grid">
+      <article class="featured" id="kinnus-sukkot-5787-reichman-torah-reading" aria-labelledby="kinnus-reichman-torah-reading-title">
+        <div class="meta">כינוס תורה · סוכות תשפ״ז</div>
+        <h3 id="kinnus-reichman-torah-reading-title">טעות בקריאת התורה: מתי מחזירים את הקורא?</h3>
+        <p>הרב מנחם מנדל רייכמן · <bdi>23:49</bdi></p>
+        <audio controls preload="none" aria-label="טעות בקריאת התורה, שיעור מאת הרב מנחם מנדל רייכמן" src="https://raw.githubusercontent.com/ravpizem/audio/main/kinnus-sukkot-5787-reichman-torah-reading.m4a"></audio>
+      </article>
+      <article class="featured" id="kinnus-sukkot-5787-reichman-lulav-shabbat" aria-labelledby="kinnus-reichman-lulav-shabbat-title">
+        <div class="meta">כינוס תורה · סוכות תשפ״ז</div>
+        <h3 id="kinnus-reichman-lulav-shabbat-title">נטילת לולב בשבת ויום טוב שני לעתיד לבוא</h3>
+        <p>הרב מאיר יששכר רייכמן · <bdi>26:21</bdi></p>
+        <audio controls preload="none" aria-label="נטילת לולב בשבת ויום טוב שני לעתיד לבוא, שיעור מאת הרב מאיר יששכר רייכמן" src="https://raw.githubusercontent.com/ravpizem/audio/main/kinnus-sukkot-5787-reichman-lulav-shabbat.m4a"></audio>
+      </article>
+    </div>
   </div>
 </section>
 
